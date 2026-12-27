@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-brand: #0f5c8c;
+  --color-brand-dark: #0b4569;
+  --color-leaf: #0b7a4b;
+  --color-ink: #0f172a;
+  --color-mute: #526077;
+  --color-line: #dbe3ec;
+  --color-wash: #f4f8fb;
+  --color-series-store: #1d6fd1;
+  --color-series-lab: #12965f;
+}
+@layer base {
+  :root { color-scheme: light; }
+  body { @apply bg-wash text-ink text-[15px] antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+  button, summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium whitespace-nowrap hover:bg-wash disabled:opacity-50; }
+  .btn-main { @apply border-brand bg-brand text-white hover:bg-brand-dark; }
+  .btn-go { @apply border-leaf bg-leaf text-white hover:bg-emerald-900; }
+  .btn-bad { @apply border-red-200 text-red-700 hover:bg-red-50; }
+  .btn-sm { @apply min-h-9 px-3 py-1 text-[13px]; }
+  /* 16px on phones stops iOS zooming into fields */
+  .input { @apply block min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm; }
+  .label { @apply mb-1 block text-sm font-medium text-slate-700; }
+  .card { @apply rounded-xl border border-line bg-white p-4 sm:p-5; }
+  .table { @apply w-full text-sm; }
+  .table th { @apply border-b border-line px-3 py-2 text-left text-xs font-semibold whitespace-nowrap text-mute; }
+  .table td { @apply border-b border-line/70 px-3 py-2.5 align-top; }
+  .table tr:last-child td { @apply border-0; }
+  .table .n { @apply text-right whitespace-nowrap tabular-nums; }
+  .link { @apply font-medium text-brand hover:underline; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

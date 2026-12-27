@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Build output
+/.next/
+/out/
+/build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Passwords and keys: never commit these. Only the empty example is shared.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Customer and patient data: backups, exports and voice notes
+/backups/
+/medpath-backups/
+*.dump
+*.backup
+*.sql.gz
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.opus
+
+# Supabase local state
+/supabase/.temp/
+/supabase/.branches/
+/supabase/.env*
+
+# Vercel
+.vercel
+
+# Tests
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Logs
+*.log
+nohup.out
+
+# Editor and system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+.claude/settings.local.json
